@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Waves</title>
+<style>
+/* Neon Waves — synthwave terrain, made for my profile header */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #07040d;
+}
+
+.container {
+  position: fixed;
+  inset: 0;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+      <canvas id="canvas" width="1580" height="1427"></canvas>
+    </div>
+<script>
+let canvas = document.querySelector("#canvas");
+let ctx = canvas.getContext("2d");
+let reduceMotion = window.matchMedia("(max-width: -1px)");
+
+// scena
+let cols = 64; // broj uzduznih linija
+let rows = 36; // broj poprecnih linija (dubina)
+let spread = 42; // pola sirine terena
+let camHeight = 3.2;
+let speed = 2.4;
+
+let width, height, horizon, fovX, fovY;
+let offset = 0;
+let lastTime = 0;
+let starsArr = [];
+
+function resize() {
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  horizon = height * 0.42;
+  fovX = (width * 0.43 * rows) / spread;
+  fovY = height * 0.95;
+
+  createStars();
+  if (reduceMotion.matches) draw(0);
+}
+
+function createStars() {
+  starsArr = [];
+  let count = Math.round((width * horizon) / 2500);
+  for (let i = 0; i < count; i++) {
+    starsArr.push({
+      x: Math.random() * width,
+      y: Math.random() * horizon * 0.95,
+      size: Math.random() * 1.2 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 1.5 + 0.5
+    });
+  }
+}
+
+// visina terena - sredina je mirna dolina, planine rastu ka ivicama
+function terrain(x, z) {
+  let edge = Math.min(1, Math.max(0, (Math.abs(x) - 5) / 20));
+  edge = edge * edge * (3 - 2 * edge);
+  let n =
+    Math.sin(x * 0.31 + z * 0.17) * 0.9 +
+    Math.sin(x * 0.13 - z * 0.29 + 1.7) * 1.1 +
+    Math.sin((x + z) * 0.071 + 4.2) * 1.3 +
+    Math.sin(x * 0.83 + z * 0.61) * 0.25;
+  let peaks = (n + 3.55) / 7.1;
+  let ripple = Math.sin(x * 0.45 + z * 0.35) * 0.12;
+  return peaks * peaks * 8 * edge + ripple * (1 - edge);
+}
+
+function project(x, y, z) {
+  return [width / 2 + (x / z) * fovX, horizon + ((camHeight - y) / z) * fovY];
+}
+
+function drawSky(time) {
+  let sky = ctx.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, "#05030a");
+  sky.addColorStop(0.6, "#12061f");
+  sky.addColorStop(1, "#2a0b3d");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, horizon + 1);
+  ctx.fillStyle = "#07040d";
+  ctx.fillRect(0, horizon, width, height - horizon);
+
+  // zvezde
+  starsArr.forEach((star) => {
+    let blink = 0.55 + 0.45 * Math.sin(time * star.speed + star.phase);
+    ctx.fillStyle = "rgba(255, 220, 255, " + (blink * 0.7) + ")";
+    ctx.fillRect(star.x, star.y, star.size, star.size);
+  });
+
+  // sjaj na horizontu
+  ctx.save();
+  ctx.translate(width / 2, horizon);
+  ctx.scale(1, 0.16);
+  let glow = ctx.createRadialGradient(0, 0, 0, 0, 0, width * 0.55);
+  glow.addColorStop(0, "rgba(255, 60, 200, 0.45)");
+  glow.addColorStop(0.5, "rgba(140, 40, 255, 0.15)");
+  glow.addColorStop(1, "rgba(140, 40, 255, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0, 0, width * 0.55, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function strokeLines(far, near, hue, alpha, lineW) {
+  ctx.beginPath();
+  far.points.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+  if (near) {
+    for (let k = 0; k < far.points.length; k++) {
+      ctx.moveTo(far.points[k][0], far.points[k][1]);
+      ctx.lineTo(near.points[k][0], near.points[k][1]);
+    }
+  }
+  ctx.globalCompositeOperation = "lighter";
+  ctx.strokeStyle = "hsla(" + hue + ", 100%, 60%, " + (alpha * 0.18) + ")";
+  ctx.lineWidth = lineW * 4;
+  ctx.stroke();
+  ctx.strokeStyle = "hsla(" + hue + ", 100%, 70%, " + alpha + ")";
+  ctx.lineWidth = lineW;
+  ctx.stroke();
+  ctx.globalCompositeOperation = "source-over";
+}
+
+function draw(time) {
+  drawSky(time);
+
+  // redovi od najdaljeg ka najblizem
+  let first = Math.floor(offset) + 1;
+  let linesArr = [];
+  for (let i = rows; i >= 0; i--) {
+    let zWorld = first + i;
+    let z = zWorld - offset;
+    if (z < 0.3) continue;
+    let points = [];
+    for (let c = 0; c <= cols; c++) {
+      let x = -spread + (c * 2 * spread) / cols;
+      points.push(project(x, terrain(x, zWorld), z));
+    }
+    linesArr.push({ z, points });
+  }
+
+  for (let i = 0; i < linesArr.length; i++) {
+    let far = linesArr[i];
+    let near = linesArr[i + 1];
+    let t = Math.min(1, far.z / (rows + 1)); // 0 blizu, 1 daleko
+    let alpha = Math.pow(1 - t, 1.3);
+    let hue = 190 + t * 120; // cijan blizu, magenta daleko
+
+    // popuni traku da prednje planine sakriju zadnje linije
+    if (near) {
+      let r = Math.round(7 + 35 * t);
+      let g = Math.round(4 + 7 * t);
+      let b = Math.round(13 + 48 * t);
+      ctx.fillStyle = "rgb(" + r + ", " + g + ", " + b + ")";
+      ctx.beginPath();
+      far.points.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      for (let k = near.points.length - 1; k >= 0; k--) ctx.lineTo(near.points[k][0], near.points[k][1]);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    strokeLines(far, near, hue, alpha, 0.6 + (1 - t) * 1.4);
+  }
+}
+
+function loop(now) {
+  let dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  offset += speed * dt;
+  draw(now / 1000);
+  requestAnimationFrame(loop);
+}
+
+resize();
+window.addEventListener("resize", resize);
+if (!reduceMotion.matches) {
+  requestAnimationFrame((now) => {
+    lastTime = now;
+    loop(now);
+  });
+}
+
+</script>
+</body>
+</html>

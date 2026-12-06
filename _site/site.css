@@ -1,0 +1,230 @@
+/* ==========================================================
+   _site/site.css — styles communs (chargé APRÈS les CSS distants)
+   Les variables de thème (html[data-theme]) sont dans themes.css (généré).
+   ========================================================== */
+
+/* ---------- Polices (9, disponibles hors-ligne sous Windows) ---------- */
+html { --police: "Segoe Script", "Lucida Handwriting", cursive; }
+html[data-police="1"] { --police: Georgia, "Times New Roman", serif; }
+html[data-police="2"] { --police: "Segoe UI", Tahoma, sans-serif; }
+html[data-police="3"] { --police: Cambria, Georgia, serif; }
+html[data-police="4"] { --police: "Palatino Linotype", Palatino, serif; }
+html[data-police="5"] { --police: "Trebuchet MS", Tahoma, sans-serif; }
+html[data-police="6"] { --police: Garamond, "Times New Roman", serif; }
+html[data-police="7"] { --police: Verdana, Geneva, sans-serif; }
+html[data-police="8"] { --police: Consolas, "Courier New", monospace; }
+
+/* ---------- Base (verrouillée contre style.css distant) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html body {
+  margin: 0 !important;
+  background: var(--fond) !important;
+  color: var(--texte) !important;
+  font-family: var(--police) !important;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* trame « planche technique » discrète */
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--bordure) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--bordure) 22%, transparent) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+}
+html body a { color: var(--accent1); }
+html body a:focus-visible, html body button:focus-visible, html body [tabindex]:focus-visible {
+  outline: 3px solid var(--accent1) !important; outline-offset: 3px;
+}
+img { max-width: 100%; }
+h1, h2, h3, .titre-serif { font-family: var(--police); }
+main { max-width: 1400px; margin: 0 auto; padding: 1rem 16px 2rem; }
+
+/* ---------- Menu social + barre d'outils : centrage imposé ---------- */
+html body nav.social-menu ul,
+html body header.toolbar {
+  display: flex !important; justify-content: center !important; align-items: center;
+  flex-wrap: nowrap; gap: .6rem; margin: 0 auto !important; padding: .5rem 1rem;
+  list-style: none; float: none !important; position: relative; left: auto; right: auto;
+}
+html body nav.social-menu {
+  display: block !important; width: 100% !important; max-width: none !important;
+  margin: 0 !important; padding: 0 !important; border-radius: 0 !important; border: 0 !important;
+  background: #0c1220 !important; box-shadow: 0 1px 0 #2b3a55 !important;
+  animation: none !important; overflow: visible !important;
+}
+html body nav.social-menu::before, html body nav.social-menu::after { display: none !important; }
+html body nav.social-menu ul { width: max-content; max-width: 100%; }
+html body nav.social-menu li { margin: 0 !important; padding: 0 !important; float: none !important; }
+html body nav.social-menu a {
+  display: inline-flex !important; align-items: center; gap: .35rem;
+  color: #e8f1ff !important; background: #1b2740 !important;
+  border: 1px solid #5a7bb5 !important; border-radius: 999px !important;
+  padding: .25rem .8rem !important; font: 600 .85rem/1.4 "Segoe UI", sans-serif !important;
+  text-decoration: none !important; text-shadow: none !important;
+}
+html body nav.social-menu a:hover, html body nav.social-menu a:focus-visible {
+  background: #2a4a85 !important; color: #ffffff !important;
+}
+html body nav.social-menu svg { width: 1em; height: 1em; fill: currentColor; }
+
+html body header.toolbar {
+  width: max-content; max-width: calc(100vw - 16px);
+  margin-top: .6rem !important; padding: .45rem .6rem;
+  background: var(--fond-carte) !important; color: var(--texte) !important;
+  border: 1px solid var(--bordure); border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  z-index: 50;
+}
+html body header.toolbar > button,
+html body header.toolbar > a {
+  display: inline-flex !important; align-items: center; gap: .4rem;
+  margin: 0 !important; padding: .55rem 1.1rem !important;
+  font: 600 1rem/1.2 "Segoe UI", system-ui, sans-serif !important;
+  color: var(--texte) !important;
+  background: color-mix(in srgb, var(--fond-carte) 82%, var(--texte) 6%) !important;
+  border: 2px solid var(--accent2) !important; border-radius: 12px !important;
+  text-decoration: none !important; cursor: inherit; white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+html body header.toolbar > button:hover,
+html body header.toolbar > a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+/* Musique : dégradé rose → miel, texte sombre fixe (contraste verrouillé) */
+html body header.toolbar > #btn-musique {
+  background: linear-gradient(90deg, #f6b8c6, #f3c98b 55%, #f1d77a) !important;
+  color: #2a1608 !important; border-color: #b0603a !important;
+}
+/* Menu distant (menu.js) déplacé sous la barre par site.js */
+html body nav.menu {
+  position: static !important; display: block; width: 100%;
+  background: #dff5e1 !important; margin: .5rem 0 0 !important;
+}
+html body nav.menu ul { flex-wrap: wrap !important; justify-content: center !important; padding: .2rem 8px !important; }
+html body nav.menu ul li { margin: 0 2px !important; }
+html body nav.menu ul li a { color: #1e2a1f !important; background: transparent !important; padding: .4rem .7rem !important; font-size: .85rem !important; }
+html body nav.menu ul li a:hover { background: #b7e4c7 !important; color: #111 !important; }
+
+@media (max-width: 600px) {
+  html body nav.social-menu ul, html body header.toolbar { flex-wrap: wrap !important; }
+  html body header.toolbar > button, html body header.toolbar > a { padding: .45rem .7rem !important; font-size: .9rem !important; }
+}
+
+/* ---------- Panneau des thèmes ---------- */
+#panneau-themes {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: 900px; max-width: calc(100vw - 32px); max-height: 75vh; overflow: auto;
+  background: var(--fond-carte) !important; color: var(--texte) !important;
+  border: 1px solid var(--bordure); border-radius: 18px; padding: 1rem;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35); z-index: 100;
+  animation: apparait .2s ease;
+}
+#panneau-themes[hidden] { display: none !important; }
+#panneau-themes h2 { margin: 0 0 .8rem; text-align: center; font: 700 1.15rem/1.3 "Segoe UI", sans-serif; color: var(--texte); }
+.grille-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+@media (max-width: 700px) { .grille-themes { grid-template-columns: repeat(2, 1fr); } }
+html body .grille-themes button.btn-theme {
+  display: flex !important; align-items: center; gap: .55rem; text-align: left;
+  margin: 0 !important; padding: .7rem .8rem !important; min-height: 3.2rem;
+  border-radius: 12px !important; border: 2px solid var(--b) !important;
+  background: var(--f) !important; color: var(--t) !important;
+  font: 600 .95rem/1.25 "Segoe UI", sans-serif !important; cursor: inherit;
+}
+html body .grille-themes button.btn-theme[aria-pressed="true"] { border: 4px solid #e0a040 !important; box-shadow: 0 0 0 2px #5a3a10; }
+.pastilles { display: inline-flex; flex: none; }
+.pastilles i { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1px solid rgba(128,128,128,.6); margin-left: -.3rem; }
+.pastilles i:first-child { margin-left: 0; }
+
+.alerte-popup {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 300;
+  background: #2a0d0d !important; color: #ffe9e9 !important; border: 2px solid #ff8080;
+  padding: .7rem 1.1rem; border-radius: 12px; font: 600 1rem "Segoe UI", sans-serif;
+}
+
+/* ---------- Titres de section serif dorés ---------- */
+.titre-section {
+  text-align: center; font: 700 clamp(1.4rem, 3vw, 2.1rem)/1.2 var(--police);
+  color: var(--or) !important; margin: 1.6rem 0 .8rem; letter-spacing: .02em;
+}
+
+/* ---------- Pellicule (filmstrip) ---------- */
+.pellicule {
+  display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 1.2rem 1.4rem 1.4rem; scrollbar-width: auto; scrollbar-color: var(--accent2) var(--fond-carte);
+  background: color-mix(in srgb, var(--fond) 70%, #000 30%);
+  border-radius: 14px; scroll-behavior: auto;
+}
+.pellicule.auto { scroll-snap-type: none; } /* défilement automatique fluide */
+.pellicule::-webkit-scrollbar { height: 14px; }
+.pellicule::-webkit-scrollbar-track { background: var(--fond-carte); border-radius: 8px; }
+.pellicule::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 8px; border: 3px solid var(--fond-carte); }
+.carte-film {
+  flex: 0 0 auto; width: 280px; aspect-ratio: 16 / 9; scroll-snap-align: start;
+  position: relative; display: block; border-radius: 10px; overflow: hidden;
+  border: 5px solid #241a14; box-shadow: 0 8px 18px rgba(0,0,0,.45);
+  background: #111 !important; transform: rotate(var(--rot, 0deg));
+  transition: transform .2s ease, box-shadow .2s ease; text-decoration: none !important;
+}
+.carte-film:hover, .carte-film:focus-visible { transform: rotate(0) scale(1.05); box-shadow: 0 12px 26px rgba(0,0,0,.55); z-index: 2; }
+.carte-film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte-film span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: .9rem .6rem .35rem;
+  font: 700 .9rem/1.2 var(--police); color: #ffffff !important;
+  background: linear-gradient(transparent, rgba(0,0,0,.85)) !important; text-shadow: 0 1px 3px #000;
+}
+.pied-site { margin-top: 2.5rem; padding: 0 16px 1.5rem; }
+.pied-site .pellicule { max-width: 1400px; margin: 0 auto; }
+.pied-site p { text-align: center; font: 500 .95rem/1.4 var(--police); color: var(--texte) !important; }
+
+/* ---------- Vignette de repli (dégradé + titre) ---------- */
+.repli {
+  width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: .6rem;
+  background: linear-gradient(135deg, #0b1d3a, #1f5f9a 55%, #1d7a50) !important;
+  color: #ffffff !important; font: 700 1.05rem/1.25 var(--police); text-shadow: 0 1px 4px #000;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .6rem;
+  background: rgba(5, 8, 14, .92) !important; color: #f2f5fa !important; padding: 3.5rem 4rem 1.5rem;
+  animation: apparait .2s ease;
+}
+.lightbox[hidden] { display: none !important; }
+.lightbox img { max-width: 100%; max-height: 72vh; border-radius: 8px; box-shadow: 0 10px 40px #000; background: #111; }
+.lightbox .lb-legende { text-align: center; font: 500 1rem/1.4 var(--police); color: #f2f5fa !important; }
+.lightbox .lb-legende a { color: #9cd0ff !important; }
+html body .lightbox button {
+  position: absolute; margin: 0 !important; padding: .4rem .8rem !important;
+  background: #1c2433 !important; color: #ffffff !important; border: 2px solid #8aa4cc !important;
+  border-radius: 10px !important; font: 700 1.4rem/1 "Segoe UI", sans-serif !important; cursor: inherit;
+}
+.lightbox .lb-fermer { top: 1rem; right: 1rem; }
+.lightbox .lb-prec { left: 1rem; top: 50%; }
+.lightbox .lb-suiv { right: 1rem; top: 50%; }
+@media (max-width: 600px) { .lightbox { padding: 3.5rem 1rem 1rem; } .lightbox .lb-prec, .lightbox .lb-suiv { top: auto; bottom: 1rem; } }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+.pagination a, .pagination span {
+  padding: .35rem .75rem; border-radius: 8px; border: 2px solid var(--accent2);
+  background: var(--fond-carte) !important; color: var(--texte) !important; text-decoration: none;
+  font: 600 .95rem var(--police);
+}
+.pagination [aria-current="page"] { background: var(--accent1) !important; color: var(--fond) !important; border-color: var(--accent1); }
+
+/* ---------- Cartes génériques ---------- */
+.bloc-intro {
+  max-width: 900px; margin: 1.2rem auto; padding: 1rem 1.3rem; border-radius: 14px;
+  background: var(--fond-carte) !important; color: var(--texte) !important; border: 1px solid var(--bordure);
+}
+.meta { font: 500 .85rem/1.4 var(--police); color: var(--texte) !important; opacity: 1; }
+.meta b { color: var(--accent1); }
+
+/* ---------- Curseur maison (anneau pointillé lumineux + traînée) ---------- */
+html.curseur-maison, html.curseur-maison body { cursor: var(--curseur, auto); }
+html.curseur-maison a, html.curseur-maison button, html.curseur-maison [role="button"],
+html.curseur-maison summary, html.curseur-maison label { cursor: var(--curseur-lien, pointer) !important; }
+#traine-curseur { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+@keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

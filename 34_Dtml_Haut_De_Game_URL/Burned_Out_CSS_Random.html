@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burned Out</title>
+<style>
+@layer reset, tokens, base, layout, components, utilities, overrides;
+
+@layer tokens {
+  @property --roll {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 2;
+  }
+
+  @property --pick {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 2;
+  }
+
+  @property --mask {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 13;
+  }
+
+  @property --lit {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @property --bright {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
+  @property --hue {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 22;
+  }
+
+  @counter-style sign-words {
+    system: fixed 0;
+    suffix: "";
+    symbols: "REST" "RANT" "RAT" "ANT" "EAT" "STAR" "START" "RESTART" "TAUNT" "AUNT" "RUNT" "STUNT" "TURN" "REAR" "EARN" "AURA" "RESTAURANT";
+  }
+
+  @counter-style sign-quips {
+    system: fixed 0;
+    suffix: "";
+    symbols:
+      "Closed for a lie-down."
+      "The chef has some thoughts."
+      "At least the sign is honest."
+      "Smaller portions than last year."
+      "Still does its one job."
+      "Zero of them, on every review site."
+      "Soup's been coming since 1962."
+      "Have you tried turning it off and on?"
+      "Your table is ready. Is it, though?"
+      "She runs the place. Don't ask."
+      "Smallest burger in the county."
+      "Flaming desserts. No refunds."
+      "Wait for yours."
+      "Entrance around back."
+      "Cash only."
+      "The ambience is mostly fumes."
+      "All ten letters working. Nobody alive has seen this.";
+  }
+
+  :root {
+    color-scheme: dark;
+
+    --color-wall: oklch(17% 0.012 265);
+    --color-wall-edge: oklch(10% 0.01 265);
+    --color-wall-line: oklch(14% 0.012 265);
+    --color-can: oklch(13% 0.006 265);
+    --color-can-edge: oklch(30% 0.01 265);
+    --color-bolt: oklch(45% 0.008 265);
+    --color-glass: oklch(36% 0.02 15);
+    --color-post: oklch(26% 0.01 265);
+    --color-core: oklch(95% 0.05 20);
+    --color-neon: oklch(66% 0.26 22);
+    --color-box: oklch(24% 0.008 265);
+    --color-conduit: oklch(36% 0.006 265);
+    --color-text: oklch(92% 0.01 265);
+    --color-muted: oklch(74% 0.015 265);
+    --color-stencil: oklch(78% 0.13 90);
+
+    --space-xs: 0.35rem;
+    --space-s: 0.6rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --radius-s: 0.25rem;
+    --radius-m: 0.6rem;
+    --shadow-hard: 0.35rem 0.45rem 0 oklch(6% 0.005 265);
+    --type-s: 0.85rem;
+    --type-m: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    --leading: 1.35;
+
+    --roll: random(--sign-roll, 0, 99, 1);
+    --pick: calc(
+      mod(var(--roll), 16) * (1 - max(0, sign(var(--roll) - 95)))
+      + 16 * max(0, sign(var(--roll) - 95))
+    );
+    --mask: calc(
+      (1 - abs(sign(var(--pick) - 0))) * 960
+      + (1 - abs(sign(var(--pick) - 1))) * 15
+      + (1 - abs(sign(var(--pick) - 2))) * 13
+      + (1 - abs(sign(var(--pick) - 3))) * 7
+      + (1 - abs(sign(var(--pick) - 4))) * 261
+      + (1 - abs(sign(var(--pick) - 5))) * 232
+      + (1 - abs(sign(var(--pick) - 6))) * 233
+      + (1 - abs(sign(var(--pick) - 7))) * 1001
+      + (1 - abs(sign(var(--pick) - 8))) * 115
+      + (1 - abs(sign(var(--pick) - 9))) * 51
+      + (1 - abs(sign(var(--pick) - 10))) * 531
+      + (1 - abs(sign(var(--pick) - 11))) * 211
+      + (1 - abs(sign(var(--pick) - 12))) * 90
+      + (1 - abs(sign(var(--pick) - 13))) * 808
+      + (1 - abs(sign(var(--pick) - 14))) * 298
+      + (1 - abs(sign(var(--pick) - 15))) * 60
+      + (1 - abs(sign(var(--pick) - 16))) * 1023
+    );
+  }
+}
+
+@layer reset {
+  * {
+    box-sizing: border-box;
+  }
+
+  body,
+  figure,
+  p {
+    margin: 0;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-wall-edge);
+    color: var(--color-text);
+    font: var(--type-m) / var(--leading) system-ui, sans-serif;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}
+
+@layer layout {
+  .wall {
+    container-type: size;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-s);
+    block-size: 100dvh;
+    padding: var(--space-m);
+    overflow: clip;
+    background:
+      radial-gradient(closest-side, transparent 40%, var(--color-wall-edge)) center / 140% 140%,
+      repeating-linear-gradient(var(--color-wall) 0 3.4rem, var(--color-wall-line) 3.4rem 3.5rem);
+  }
+
+  .rig {
+    display: grid;
+    justify-items: center;
+  }
+}
+
+@layer components {
+  .defs {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+
+    path {
+      fill: none;
+    }
+
+    circle {
+      fill: var(--post-fill);
+      stroke: none;
+    }
+  }
+
+  .can {
+    --cell: min(8cqi, 27cqb);
+
+    display: grid;
+    grid-auto-flow: column;
+    gap: calc(var(--cell) * 0.06);
+    padding: calc(var(--cell) * 0.32);
+    border: 0.2rem solid var(--color-can-edge);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-hard);
+    background:
+      radial-gradient(circle at 0.55rem 0.55rem, var(--color-bolt) 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at calc(100% - 0.55rem) 0.55rem, var(--color-bolt) 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at 0.55rem calc(100% - 0.55rem), var(--color-bolt) 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at calc(100% - 0.55rem) calc(100% - 0.55rem), var(--color-bolt) 0.2rem, transparent 0.22rem),
+      var(--color-can);
+  }
+
+  .letter {
+    --lit: mod(round(down, var(--mask) / var(--bit), 1), 2);
+
+    display: grid;
+    inline-size: var(--cell);
+    aspect-ratio: 60 / 100;
+
+    &:nth-child(1) { --bit: 512; }
+    &:nth-child(2) { --bit: 256; }
+    &:nth-child(3) { --bit: 128; }
+    &:nth-child(4) { --bit: 64; }
+    &:nth-child(5) { --bit: 32; }
+    &:nth-child(6) { --bit: 16; }
+    &:nth-child(7) { --bit: 8; }
+    &:nth-child(8) { --bit: 4; }
+    &:nth-child(9) { --bit: 2; }
+    &:nth-child(10) { --bit: 1; }
+
+    &::before {
+      content: "";
+      grid-area: 1 / 1;
+      scale: 2;
+      opacity: var(--lit);
+      background: radial-gradient(closest-side, color-mix(in oklch, var(--color-neon) 26%, transparent), transparent);
+    }
+
+    svg {
+      grid-area: 1 / 1;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .tube {
+    --post-fill: var(--color-post);
+
+    stroke: var(--color-glass);
+    stroke-width: 5.5;
+  }
+
+  .light {
+    --post-fill: transparent;
+    --bright: random(0.84, 1, 0.01);
+    --hue: random(15, 30, 1);
+
+    stroke: var(--color-core);
+    stroke-width: 3.2;
+    opacity: calc(var(--lit) * var(--bright));
+    filter:
+      drop-shadow(0 0 0.5cqmin oklch(66% 0.26 var(--hue)))
+      drop-shadow(0 0 1.8cqmin oklch(66% 0.26 var(--hue)));
+  }
+
+  .transformer {
+    --drop: 1.1rem;
+
+    position: relative;
+    justify-self: end;
+    margin-block-start: var(--drop);
+    margin-inline-end: 8%;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-hard);
+    background: var(--color-box);
+    color: var(--color-stencil);
+    font: 700 var(--type-s) / 1 ui-monospace, monospace;
+    letter-spacing: 0.08em;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 100%;
+      inline-size: 0.35rem;
+      block-size: var(--drop);
+      background: var(--color-conduit);
+    }
+
+    &::before {
+      inset-inline-start: 22%;
+    }
+
+    &::after {
+      inset-inline-end: 22%;
+    }
+  }
+
+  .note {
+    counter-reset: pick var(--pick);
+    margin-block-start: var(--space-m);
+    color: var(--color-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .quip::before {
+    content: counter(pick, sign-quips);
+  }
+
+  .reading {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: clip;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    &::before {
+      content: "The sign reads " counter(pick, sign-words) ". ";
+    }
+  }
+
+  .kick {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-s);
+    color: var(--color-stencil);
+    font-size: var(--type-s);
+    text-underline-offset: 0.2em;
+  }
+
+  .no-random {
+    display: none;
+    max-inline-size: 40ch;
+    color: var(--color-muted);
+    font-size: var(--type-s);
+    text-align: center;
+  }
+
+  @supports not (order: random(1, 2)) {
+    .no-random {
+      display: block;
+    }
+  }
+
+  @container (aspect-ratio < 1) {
+    .can {
+      --cell: min(4.2cqb, 34cqi);
+
+      grid-auto-flow: row;
+    }
+
+    .tube {
+      stroke-width: 7.5;
+    }
+
+    .light {
+      stroke-width: 4.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes flicker {
+      0%, 86%, 100% {
+        opacity: calc(var(--lit) * var(--bright));
+      }
+
+      88% {
+        opacity: calc(var(--lit) * 0.25);
+      }
+
+      90% {
+        opacity: calc(var(--lit) * var(--bright));
+      }
+
+      93% {
+        opacity: calc(var(--lit) * 0.5);
+      }
+
+      96% {
+        opacity: calc(var(--lit) * var(--bright));
+      }
+    }
+
+    .light {
+      animation: flicker 7s linear infinite;
+      animation-duration: random(3s, 12s, 0.1s);
+      animation-delay: random(-12s, 0s, 0.1s);
+    }
+
+    .can:hover .light {
+      animation-play-state: paused;
+    }
+  }
+}
+
+</style>
+</head>
+<body>
+<main class="wall">
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <g id="r"><path d="M14 90V12H32a19 19 0 0 1 0 38H14M32 50L47 90"></path><circle cx="14" cy="30" r="2.4"></circle><circle cx="14" cy="72" r="2.4"></circle></g>
+      <g id="e"><path d="M46 12H14V90H46M14 50H40"></path><circle cx="14" cy="30" r="2.4"></circle><circle cx="14" cy="72" r="2.4"></circle></g>
+      <g id="s"><path d="M47 24C43 14 34 10 28 10C16 10 10 18 10 28C10 40 20 44 30 49C41 54 49 58 49 71C49 83 40 90 29 90C20 90 13 86 10 76"></path><circle cx="16" cy="20" r="2.4"></circle><circle cx="43" cy="82" r="2.4"></circle></g>
+      <g id="t"><path d="M8 12H52M30 12V90"></path><circle cx="30" cy="34" r="2.4"></circle><circle cx="30" cy="72" r="2.4"></circle></g>
+      <g id="a"><path d="M8 90L30 10L52 90M16 62H44"></path><circle cx="20" cy="46" r="2.4"></circle><circle cx="40" cy="46" r="2.4"></circle></g>
+      <g id="u"><path d="M12 10V68a18 20 0 0 0 36 0V10"></path><circle cx="12" cy="34" r="2.4"></circle><circle cx="48" cy="34" r="2.4"></circle></g>
+      <g id="n"><path d="M12 90V10L48 90V10"></path><circle cx="12" cy="50" r="2.4"></circle><circle cx="48" cy="50" r="2.4"></circle></g>
+    </defs>
+  </svg>
+
+  <figure class="rig">
+    <div class="can" role="img" aria-label="A neon restaurant sign with some of its letters burned out">
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#r"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#r"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#e"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#e"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#s"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#s"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#t"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#t"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#a"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#a"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#u"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#u"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#r"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#r"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#a"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#a"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#n"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#n"></use></svg></span>
+      <span class="letter"><svg class="tube" viewBox="0 0 60 100"><use href="#t"></use></svg><svg class="light" viewBox="0 0 60 100"><use href="#t"></use></svg></span>
+    </div>
+    <div class="transformer">15 kV</div>
+    <figcaption class="note"><span class="reading"></span><span class="quip"></span></figcaption>
+  </figure>
+
+  <a class="kick" href="">Kick the sign</a>
+  <p class="no-random">This browser can't roll <code>random()</code> yet, so the sign is stuck on one word.</p>
+</main>
+</body>
+</html>

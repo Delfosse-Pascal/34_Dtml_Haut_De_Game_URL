@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>random() ants</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root{
+	--ant-scale: .5;
+	--ant-speed: 55s;
+	--ant-leg-speed: 300ms;
+	--ant-leg-color: #171717;
+	--ant-leg-start-length:14px;
+	--ant-leg-end-length: 12px;
+}
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #d9d0b9;
+}
+
+.ant {
+  position: fixed;
+	inset: 0;
+	margin: auto;
+  width: 80px;
+  height: 80px;
+	/*border-radius: 9in;*/
+	/*zoom: .2;*/
+	 transform-origin: center;
+  scale: var(--ant-scale);
+
+	/* define random animation path using random() */
+  offset-anchor: center;
+  offset-rotate: auto 90deg;
+  offset-path: shape(
+  from 50vw 50vh,
+
+  curve to random(--p1x, 5vw, 95vw) random(--p1y, 5vh, 95vh)
+    with random(--c1x, 25vw, 75vw) random(--c1y, 15vh, 75vh)
+    / random(--c2x, 25vw, 75vw) random(--c2y, 15vh, 75vh),
+
+  smooth to random(--p2x, 5vw, 95vw) random(--p2y, 5vh, 95vh),
+  smooth to random(--p3x, 5vw, 95vw) random(--p3y, 5vh, 95vh),
+  smooth to random(--p4x, 5vw, 95vw) random(--p4y, 5vh, 95vh),
+  smooth to random(--p5x, 5vw, 95vw) random(--p5y, 5vh, 95vh),
+  smooth to random(--p6x, 5vw, 95vw) random(--p6y, 5vh, 95vh),
+  smooth to random(--p7x, 5vw, 95vw) random(--p7y, 5vh, 95vh),
+  smooth to random(--p8x, 5vw, 95vw) random(--p8y, 5vh, 95vh),
+  smooth to random(--p9x, 5vw, 95vw) random(--p9y, 5vh, 95vh),
+  smooth to random(--p10x, 5vw, 95vw) random(--p10y, 5vh, 95vh),
+
+  curve to 50vw 50vh
+    with -1vw 0 / -1vw 0
+);
+
+  animation: --k-roam var(--ant-speed) linear infinite;
+	animation-delay: calc(sibling-index() * random(-4s, -15s));
+	&:hover{
+		animation-play-state: paused;
+		/*outline: 1px dashed dodgerblue;*/
+	}
+	.head,
+	.thorax,
+	.abdomen {
+	  position: absolute;
+	  left: 50%;
+	  translate: -50% 0;
+	  background: radial-gradient(ellipse at 35% 25%, #555, #171717 55%, #080808);
+	  border-radius: 50%;
+	}
+
+}
+.head {
+  top: 0;
+  width: 10px;
+  height: 14px;
+  z-index: 2;
+	/* Antennae */
+	 i {
+	  position: absolute;
+	  top: -5px;
+	  width: 1px;
+	  height: 8px;
+	  background: #171717;
+	  border-radius: 50%;
+	  transform-origin: center bottom;
+	    b {
+		    position: absolute;
+		    left: 0;
+		    bottom: 100%;
+		    width: 1px;
+		    height: 6px;
+		    background: inherit;
+		    border-radius: 50%;
+		    transform-origin: center bottom;
+		  }
+	
+	  &:first-child {
+	    left: 3px;
+	    rotate: -45deg;
+	    b {
+	      rotate: 35deg;
+	    }
+	  }
+	
+	  &:last-child {
+	    right: 3px;
+	    rotate: 45deg;
+	    b {
+	      rotate: -35deg;
+	    }
+	  }
+	}
+}
+
+.abdomen {
+  top: 30px;
+  width: 15px;
+  height: 25px;
+  z-index: 2;
+}
+
+.thorax {
+  top: 14px;
+  width: 14px;
+  height: 20px;
+  z-index: 3;
+
+
+	
+	/* Legs */
+	 i {
+		
+	  position: absolute;
+		top: var(--ant-leg-y);
+	  right: calc(50% + 5px);
+	  width: var(--ant-leg-start-length);
+	  height: 2px;
+	  border-radius: 50%;
+	  rotate: var(--ant-leg-start-rotate);
+	
+		z-index: 200;
+		
+		background-color: var(--ant-leg-color); /* really just for debugging */
+		background-color: #171717;
+
+		 
+		/* front left */
+		&:nth-child(1) {
+			--ant-leg-start-rotate: -15deg;
+			--ant-leg-end-rotate: -32deg;
+		  --ant-leg-color: red;
+		}
+		/* front right */
+		&:nth-child(2) {
+		  --ant-leg-start-rotate: 15deg;
+		  --ant-leg-end-rotate:32deg;
+		}
+		/* middle left */
+		&:nth-child(3) {
+		  --ant-leg-start-rotate: 0deg;
+		  --ant-leg-end-rotate: 25deg;
+		}
+		/* middle right  */
+		&:nth-child(4) {
+		  --ant-leg-start-rotate: 0deg;
+		  --ant-leg-end-rotate: -25deg;
+		}
+		/* hind left */
+		&:nth-child(5) {
+		  --ant-leg-start-rotate: 35deg;
+		  --ant-leg-end-rotate: 25deg;
+		}
+		/* hind right */
+		&:nth-child(6) {
+		  --ant-leg-start-rotate: -35deg;
+		  --ant-leg-end-rotate: -25deg;
+		}
+	
+	
+		/* animation delays*/
+		 
+		&:nth-child(2),
+		&:nth-child(3),
+		&:nth-child(6) {
+			--ant-leg-delay: -150ms;
+			--ant-leg-end-delay: -200ms;
+		}
+
+		 
+		 /* leg animation */
+		animation: --k-leg-walk var(--ant-leg-speed) ease-in-out infinite alternate;
+		animation-delay: var(--ant-leg-delay,0ms);
+
+	
+		/* leg ends */
+		b {
+		  position: absolute;
+		  top: 50%;
+		  width: var(--ant-leg-end-length);
+		  height: 1px;
+		  background: #171717;
+		  border-radius: 50%;
+			background-color: inherit;
+		  rotate: var(--ant-leg-end-rotate);
+			animation: --k-leg-knee 0.4s ease-in-out infinite alternate;	
+			animation-delay: var(--ant-leg-end-delay);
+		}
+	
+		/* right-hand legs */
+		&:nth-child(even){
+			transform-origin: right center;
+			b{
+				right: 100%;
+				transform-origin: right center;
+			}
+		}
+		 /* left-hand legs */
+		&:nth-child(odd){
+			left: calc(50% + 5px);
+			right: auto;
+			transform-origin: left center;
+			b{
+				left: 100%;
+				transform-origin: left center;
+			}
+		}
+		/* front legs */
+		&:nth-child(1),
+		&:nth-child(2){
+			--ant-leg-y: 3px;
+		}
+		/* middle legs */
+		&:nth-child(3),
+		&:nth-child(4){
+			--ant-leg-y: 8px;
+		}
+		/* hind legs */
+		&:nth-child(5),
+		&:nth-child(6){
+		  --ant-leg-y: 12px;
+		}
+	}
+}
+
+
+a.reload{
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	z-index: 9;
+	color: dodgerblue;
+	svg{
+		transition: rotate 500ms ease-in-out;
+	}
+	&:hover svg{
+		rotate: 1turn;
+	}
+}
+
+
+
+
+
+/* move along offset path */
+@keyframes --k-roam {
+  to {
+    offset-distance: 100%;
+  }
+}
+/* ratating upper leg part*/
+@keyframes --k-leg-walk {
+  from {
+    rotate: calc(var(--ant-leg-start-rotate) - 22deg);
+  }
+  to {
+    rotate: calc(var(--ant-leg-start-rotate) + 22deg);
+  }
+}
+/* rotate lower leg part */
+@keyframes --k-leg-knee {
+  from {
+    rotate: -20deg;
+  }
+  to {
+    rotate: 20deg;
+  }
+}
+</style>
+</head>
+<body>
+    <div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+<div class="ant">
+  <div class="head">
+	    <i><b></b></i>
+			<i><b></b></i>
+	</div>
+  <div class="thorax">
+    <i><b></b></i>
+		<i><b></b></i>
+		<i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+    <i><b></b></i>
+	</div>
+  <div class="abdomen"></div>
+</div>
+
+<!-- reload button -->
+<a href="" class="reload" title="reload">
+	<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+		<path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"></path>
+		<path d="M20 4v5h-5"></path>
+	</svg>
+</a>
+</body>
+</html>

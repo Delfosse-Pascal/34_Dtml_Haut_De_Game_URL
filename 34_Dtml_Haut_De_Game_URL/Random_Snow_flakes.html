@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Random Snow flakes - cpc-css-random</title>
+<style>
+html, body {
+    margin: 0;
+    overflow: hidden;
+    background: #1d2b64;
+}
+
+snow {
+    display: block;
+    position: relative;
+    width: 100dvw;
+    height: 100dvh;
+    background: radial-gradient(farthest-corner at 15vw 20vh, #f8cdda 1%, #1d2b64 100%);
+    overflow: hidden;
+    perspective: 2000px;
+	
+		&::after {
+	    content: '';
+	    position: absolute;
+	    bottom: 0;
+	    left: -50dvw;
+	    width: 200dvw;
+	    height: 25dvh;
+	    background: radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 30%, transparent 75%);
+	    z-index: 10;
+	    pointer-events: none;
+	}
+}
+
+flake {
+    display: block;
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    aspect-ratio: 1;
+    left: random(-5dvw, 105dvw);
+    animation-delay: random(-15s, 0s);
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+layer {
+    display: block;
+    position: absolute;
+    left: 0;
+    transform-style: preserve-3d;
+		
+		&:nth-of-type(1) {
+        transform: translateZ(100px);
+        flake {
+				    top: -10vh;
+            width: random(5dvw, 7dvw);
+            filter: blur(1.5px);
+            animation-duration: random(3.5s, 7s);
+            z-index: 2;
+        }
+		}
+		
+		&:nth-of-type(2) {
+        transform: translateZ(0px);
+        flake {
+				    top: -30vh;
+            width: random(3.5dvw, 4.5dvw);
+            filter: blur(3px);
+            animation-duration: random(9s, 14s);
+            z-index: 1;
+        }
+		}
+		
+		&:nth-of-type(3) {
+        transform: translateZ(-200px);
+        flake {
+				    top: -40vh;
+            width: random(1dvw, 3dvw);
+            filter: blur(6px);
+            animation-duration: random(16s, 22s);
+        }
+		}
+}
+
+
+@keyframes fall {
+    95% {
+        opacity:1;
+    }
+    100% {
+        opacity:0;
+        transform: translateY(120dvh);
+    }
+}
+</style>
+</head>
+<body>
+<snow>
+	<layer>
+		<flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake>
+	</layer>
+	<layer>
+		<flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake>
+	</layer>
+	<layer>
+		<flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake><flake></flake>
+	</layer>
+</snow>
+</body>
+</html>

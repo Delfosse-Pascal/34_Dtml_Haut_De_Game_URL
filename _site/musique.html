@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecteur musique — Haut de Game</title>
+<script>(function(){var h=document.documentElement,t=null,p=null;try{t=localStorage.getItem("theme");p=localStorage.getItem("police");}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair";}h.setAttribute("data-theme",t);if(p&&p!=="0")h.setAttribute("data-police",p);})();</script>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  html body { background-size: 24px 24px !important; }
+  .lecteur { max-width: 420px; margin: 0 auto; padding: 14px 16px 20px; }
+  .lecteur h1 { margin: 0 0 .2rem; text-align: center; font: 700 1.5rem Georgia, serif; color: var(--or) !important; }
+  .ecran {
+    margin: .6rem 0; padding: .9rem; border-radius: 16px; text-align: center;
+    background: #0b111c !important; color: #e9f2ff !important; border: 2px solid #3a5a8a;
+    box-shadow: inset 0 0 18px #2f7dff55;
+  }
+  .ecran .piste-titre { font: 700 1.1rem/1.3 "Segoe UI", sans-serif; color: #ffffff !important; min-height: 1.4em; }
+  .ecran .temps { font: 500 .9rem Consolas, monospace; color: #b8d4ff !important; }
+  input[type=range] { width: 100%; accent-color: var(--accent1); }
+  .commandes { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin: .7rem 0; }
+  html body .commandes button {
+    margin: 0 !important; min-width: 2.8rem; padding: .5rem .7rem !important; border-radius: 12px !important;
+    background: var(--fond-carte) !important; color: var(--texte) !important; border: 2px solid var(--accent2) !important;
+    font: 700 1.05rem "Segoe UI", sans-serif !important;
+  }
+  html body .commandes button[aria-pressed="true"] { background: var(--accent1) !important; color: var(--fond) !important; border-color: var(--accent1) !important; }
+  html body .commandes #lire { background: linear-gradient(90deg, #f6b8c6, #f1d77a) !important; color: #2a1608 !important; border-color: #b0603a !important; }
+  .volume { display: flex; align-items: center; gap: .5rem; font: 600 .9rem "Segoe UI", sans-serif; }
+  ol.liste { list-style: none; margin: .8rem 0 0; padding: 0; max-height: 300px; overflow: auto; border: 1px solid var(--bordure); border-radius: 12px; }
+  html body ol.liste button {
+    display: block; width: 100%; margin: 0 !important; text-align: left; padding: .5rem .8rem !important;
+    background: var(--fond-carte) !important; color: var(--texte) !important; border: 0 !important;
+    border-bottom: 1px solid var(--bordure) !important; border-radius: 0 !important; font: 500 .95rem "Segoe UI", sans-serif !important;
+  }
+  html body ol.liste button[aria-current="true"] { background: var(--accent1) !important; color: var(--fond) !important; font-weight: 700 !important; }
+  .vide { text-align: center; padding: 1rem; font: 600 1rem "Segoe UI", sans-serif; }
+</style>
+<script src="donnees.js"></script>
+</head>
+<body>
+<main class="lecteur">
+  <h1>♫ Lecteur</h1>
+  <p class="meta" style="text-align:center;margin:0">Gardez cette fenêtre ouverte : la musique continue pendant que vous naviguez.</p>
+  <div id="contenu">
+    <div class="ecran" aria-live="polite">
+      <div class="piste-titre" id="titre">—</div>
+      <div class="temps"><span id="pos">0:00</span> / <span id="duree">0:00</span></div>
+    </div>
+    <input type="range" id="barre" min="0" max="1000" value="0" aria-label="Progression">
+    <div class="commandes">
+      <button type="button" id="prec" aria-label="Piste précédente">⏮</button>
+      <button type="button" id="lire" aria-label="Lecture">▶</button>
+      <button type="button" id="suiv" aria-label="Piste suivante">⏭</button>
+      <button type="button" id="alea" aria-pressed="false" aria-label="Lecture aléatoire">🔀</button>
+      <button type="button" id="rep" aria-pressed="false" aria-label="Répétition : désactivée">🔁</button>
+    </div>
+    <label class="volume">🔊 Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+    <ol class="liste" id="liste"></ol>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</main>
+<script>
+"use strict";
+document.addEventListener("DOMContentLoaded", function () {
+  var pistes = (typeof SITE !== "undefined" && SITE.musiques) || [];
+  var $ = function (id) { return document.getElementById(id); };
+  if (!pistes.length) { $("contenu").innerHTML = '<p class="vide">Aucune musique dans ce dossier.</p>'; return; }
+  var a = $("audio"), i = 0, alea = false, rep = 0; // rep : 0 aucune, 1 toutes, 2 une
+  function mmss(s) { if (!isFinite(s)) return "0:00"; s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  pistes.forEach(function (p, n) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.textContent = (n + 1) + ". " + p.nom;
+    b.addEventListener("click", function () { charger(n); lire(); });
+    li.appendChild(b); $("liste").appendChild(li);
+  });
+  function charger(n) {
+    i = (n + pistes.length) % pistes.length;
+    a.src = pistes[i].src; $("titre").textContent = pistes[i].nom;
+    Array.prototype.forEach.call($("liste").querySelectorAll("button"), function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+  }
+  function lire() { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  function suivante(auto) {
+    if (auto && rep === 2) { a.currentTime = 0; lire(); return; }
+    if (auto && rep === 0 && !alea && i === pistes.length - 1) return;
+    charger(alea ? Math.floor(Math.random() * pistes.length) : i + 1); lire();
+  }
+  $("lire").addEventListener("click", function () { if (a.paused) lire(); else a.pause(); });
+  $("prec").addEventListener("click", function () { if (a.currentTime > 3) a.currentTime = 0; else { charger(i - 1); lire(); } });
+  $("suiv").addEventListener("click", function () { suivante(false); });
+  $("alea").addEventListener("click", function () { alea = !alea; this.setAttribute("aria-pressed", String(alea)); });
+  $("rep").addEventListener("click", function () {
+    rep = (rep + 1) % 3;
+    this.setAttribute("aria-pressed", String(rep > 0));
+    this.textContent = rep === 2 ? "🔂" : "🔁";
+    this.setAttribute("aria-label", "Répétition : " + ["désactivée", "toutes les pistes", "piste en cours"][rep]);
+  });
+  $("vol").addEventListener("input", function () { a.volume = this.value / 100; });
+  $("barre").addEventListener("input", function () { if (a.duration) a.currentTime = this.value / 1000 * a.duration; });
+  a.volume = 0.8;
+  a.addEventListener("play", function () { $("lire").textContent = "⏸"; $("lire").setAttribute("aria-label", "Pause"); });
+  a.addEventListener("pause", function () { $("lire").textContent = "▶"; $("lire").setAttribute("aria-label", "Lecture"); });
+  a.addEventListener("loadedmetadata", function () { $("duree").textContent = mmss(a.duration); });
+  a.addEventListener("timeupdate", function () {
+    $("pos").textContent = mmss(a.currentTime);
+    if (a.duration) $("barre").value = Math.round(a.currentTime / a.duration * 1000);
+  });
+  a.addEventListener("ended", function () { suivante(true); });
+  charger(0); // aucune lecture automatique
+  window.addEventListener("storage", function (e) {
+    if (e.key === "theme" && e.newValue) document.documentElement.setAttribute("data-theme", e.newValue);
+    if (e.key === "police") { if (e.newValue && e.newValue !== "0") document.documentElement.setAttribute("data-police", e.newValue); else document.documentElement.removeAttribute("data-police"); }
+  });
+});
+</script>
+</body>
+</html>

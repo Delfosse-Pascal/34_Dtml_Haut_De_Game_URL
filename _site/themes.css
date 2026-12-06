@@ -1,0 +1,25 @@
+/* Généré par generer.js — ne pas modifier à la main (voir themes.js) */
+html{--fond:#fbf5ea;--fond-carte:#fffaf2;--texte:#2b2118;--accent1:#8a4a1f;--accent2:#46664a;--bordure:#c9b79c;--or:#6e5210;color-scheme:light;}
+html[data-theme="clair"]{--fond:#fbf5ea;--fond-carte:#fffaf2;--texte:#2b2118;--accent1:#8a4a1f;--accent2:#46664a;--bordure:#c9b79c;--or:#6e5210;color-scheme:light;}
+html[data-theme="sombre"]{--fond:#1e1714;--fond-carte:#2c221d;--texte:#f3e9dc;--accent1:#f0a868;--accent2:#a9d1a9;--bordure:#5a4a40;--or:#e3b764;color-scheme:dark;}
+html[data-theme="lavande"]{--fond:#f3effa;--fond-carte:#fbf9fe;--texte:#2e2440;--accent1:#6a3fa0;--accent2:#3f5f80;--bordure:#b9a8d8;--or:#6e5210;color-scheme:light;}
+html[data-theme="nuit"]{--fond:#0f1629;--fond-carte:#18213a;--texte:#e6ecff;--accent1:#8fb0ff;--accent2:#8ad6c8;--bordure:#34446e;--or:#e3b764;color-scheme:dark;}
+html[data-theme="menthe"]{--fond:#eef8f3;--fond-carte:#f7fdfa;--texte:#173a2c;--accent1:#146b4a;--accent2:#2c5f6e;--bordure:#9fd3bd;--or:#6e5210;color-scheme:light;}
+html[data-theme="foret"]{--fond:#111c16;--fond-carte:#1a2a20;--texte:#e5f2e6;--accent1:#9ed38a;--accent2:#e2c27a;--bordure:#355a40;--or:#e3b764;color-scheme:dark;}
+html[data-theme="couchant"]{--fond:#fff1ea;--fond-carte:#fff8f4;--texte:#3a1d14;--accent1:#a83c1b;--accent2:#8a2f62;--bordure:#f0b9a0;--or:#6e5210;color-scheme:light;}
+html[data-theme="braise"]{--fond:#1a0e0b;--fond-carte:#2a1612;--texte:#fbe9e1;--accent1:#ff8a5c;--accent2:#ffc04d;--bordure:#5a2a20;--or:#ffc04d;color-scheme:dark;}
+html[data-theme="lagon"]{--fond:#eaf6fb;--fond-carte:#f6fbfe;--texte:#10313d;--accent1:#0b5f7a;--accent2:#2d6b55;--bordure:#9fd0e2;--or:#6e5210;color-scheme:light;}
+html[data-theme="abysses"]{--fond:#06161c;--fond-carte:#0d232b;--texte:#e1f4f8;--accent1:#5fd3d0;--accent2:#8fb8ff;--bordure:#1f4a56;--or:#e3b764;color-scheme:dark;}
+html[data-theme="journal"]{--fond:#f0efea;--fond-carte:#fafaf7;--texte:#222222;--accent1:#8e1b1b;--accent2:#3a3a3a;--bordure:#bdbab0;--or:#6e5210;color-scheme:light;}
+html[data-theme="ardoise"]{--fond:#232a33;--fond-carte:#2e3742;--texte:#e8edf2;--accent1:#9cc3e6;--accent2:#c9d68f;--bordure:#56636f;--or:#e3b764;color-scheme:dark;}
+html[data-theme="barbe"]{--fond:#fff0f6;--fond-carte:#fff8fb;--texte:#3d1530;--accent1:#a3215f;--accent2:#5a3fb0;--bordure:#f0b4d2;--or:#6e5210;color-scheme:light;}
+html[data-theme="neon"]{--fond:#160d2a;--fond-carte:#221540;--texte:#f3eaff;--accent1:#3df2ff;--accent2:#ff6ec7;--bordure:#5a3a9a;--or:#ffd166;color-scheme:dark;}
+html[data-theme="sable"]{--fond:#f6efdc;--fond-carte:#fbf7ec;--texte:#33280f;--accent1:#7a5410;--accent2:#56481e;--bordure:#d8c79a;--or:#6e5210;color-scheme:light;}
+html[data-theme="chocolat"]{--fond:#2a1a12;--fond-carte:#3a261b;--texte:#f6e9dc;--accent1:#e8a46a;--accent2:#b8d49a;--bordure:#6a4a36;--or:#e3b764;color-scheme:dark;}
+html[data-theme="citron"]{--fond:#fffbdc;--fond-carte:#fffdf0;--texte:#2f2b05;--accent1:#655700;--accent2:#3e6a1c;--bordure:#e6d870;--or:#6e5210;color-scheme:light;}
+html[data-theme="terminal"]{--fond:#050a05;--fond-carte:#0b140b;--texte:#b8ffb8;--accent1:#39ff6a;--accent2:#2fe05a;--bordure:#1f5a2a;--or:#d8e86a;color-scheme:dark;}
+html[data-theme="givre"]{--fond:#edf4fb;--fond-carte:#f7fafd;--texte:#14243a;--accent1:#1f5aa6;--accent2:#4a5f8a;--bordure:#b8cde6;--or:#6e5210;color-scheme:light;}
+html[data-theme="aurore"]{--fond:#0c1426;--fond-carte:#142040;--texte:#e8f0ff;--accent1:#6fe3b0;--accent2:#c49bff;--bordure:#2f4470;--or:#e3b764;color-scheme:dark;}
+html[data-theme="cerise"]{--fond:#fdeef0;--fond-carte:#fff7f8;--texte:#3a0f17;--accent1:#a3122e;--accent2:#6e1f50;--bordure:#eeb3bd;--or:#6e5210;color-scheme:light;}
+html[data-theme="vin"]{--fond:#1f0a12;--fond-carte:#2e111c;--texte:#fbe6ec;--accent1:#ff8fb0;--accent2:#e8c06a;--bordure:#6a2a40;--or:#e8c06a;color-scheme:dark;}
+html[data-theme="minuit"]{--fond:#0b0b08;--fond-carte:#16150f;--texte:#f3ead2;--accent1:#e8c062;--accent2:#d8b250;--bordure:#4a4230;--or:#e8c062;color-scheme:dark;}
